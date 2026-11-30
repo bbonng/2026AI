@@ -93,6 +93,12 @@ button,.btn{font:inherit;cursor:pointer}
   <div class="foot"><span>코독은 무료 공개 프로그램입니다 · <a href="https://github.com/chrisryugj/kordoc" target="_blank" rel="noopener">github.com/chrisryugj/kordoc</a></span><b>Teacher B</b></div>
 </main>
 <script>
+/* 집계: 선물·에세이를 몇 번 열었는지만 센다. 누가 봤는지는 남기지 않는다. 주소 끝에 #nocount 를 붙여 한 번 열면 그 기기는 세지 않는다. */
+var hit=(function(){var U="https://script.google.com/macros/s/AKfycbzKdFhp2L_rXuUmLvzQ5Eip2_Oh2yFzQ4efU3_2Y-RtgONKhJNhxgogOgM2GDHKJT7Qtg/exec",off=false,seen={};try{if(/[#?&]nocount/.test(location.href))localStorage.setItem("nocount","1");off=localStorage.getItem("nocount")==="1";}catch(e){}
+return function(k){if(off||seen[k])return;seen[k]=1;try{if(sessionStorage.getItem("h_"+k))return;sessionStorage.setItem("h_"+k,"1");}catch(e){}try{new Image().src=U+"?e="+k+"&t="+Date.now();}catch(e){}};})();
+hit('kordoc_page');
+(function(){var v=document.querySelector('video');if(v)v.addEventListener('play',function(){hit('kordoc_video');});
+var a=document.querySelector('a[download]');if(a)a.addEventListener('click',function(){hit('kordoc_pdf');});})();
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
     var t=b.getAttribute('data-copy');
