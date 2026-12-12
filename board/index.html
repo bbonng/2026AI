@@ -1040,6 +1040,13 @@ const BOARD = [
      }
     ],
     "tech": 2
+   },
+   {
+    "name": "AI와 대화하기 예시",
+    "stu": false,
+    "url": null,
+    "secret": true,
+    "chat": []
    }
   ]
  }
@@ -1074,7 +1081,11 @@ function render(){
       let el;
       const L = link(it), pubChat = PUBLIC && it.pubNote;
       const hasChat = it.chat.length > 0;
-      if ((!talk || !hasChat) && L){
+      if (it.secret){
+        el = document.createElement("button");
+        el.type = "button";
+        el.addEventListener("click", () => reveal("tap", { rect: el.getBoundingClientRect() }));
+      } else if ((!talk || !hasChat) && L){
         el = document.createElement("a");
         el.href = L;
         el.target = "_blank"; el.rel = "noopener";
@@ -1083,16 +1094,17 @@ function render(){
         el.type = "button";
         if ((talk && hasChat) || pubChat) el.addEventListener("click", () => openChat(ri, ii, el));
       }
-      el.className = "cell" + (it.stu ? " stu" : "") + (!talk && !L && !pubChat ? " nolink" : "") + (talk && !it.chat.length ? " nochat" : "");
+      el.className = "cell" + (it.stu ? " stu" : "") + (!talk && !L && !pubChat && !it.secret ? " nolink" : "") + (talk && !it.chat.length ? " nochat" : "");
       const dot = document.createElement("span"); dot.className = "dot" + (it.stu ? " on" : ""); dot.setAttribute("aria-hidden","true");
       const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = it.name;
       const first = it.chat.find(m => m.who === "t");
       if (first){ const pv = document.createElement("small"); pv.className = "pv"; pv.textContent = "“" + first.text.split("\n")[0] + "”"; nm.appendChild(pv); }
       const go = document.createElement("span"); go.setAttribute("aria-hidden","true");
       if (talk && it.tech){ go.className = "go tn"; go.textContent = TECH[it.tech].no; el.title = TECH[it.tech].name; }
+      else if (it.secret){ go.className = "go"; go.textContent = "B"; }
       else { go.className = "go"; go.textContent = talk ? (hasChat ? "" : (L ? "↗" : "")) : (L ? "↗" : pubChat ? "대화" : ""); }
       el.append(dot, nm, go);
-      if (!talk && !L && !pubChat) el.title = "공개 주소 없음";
+      if (!talk && !L && !pubChat && !it.secret) el.title = "공개 주소 없음";
       if (flipNext){ el.classList.add("flip"); el.style.setProperty("--d", (flipIdx++ * 0.045) + "s"); }
       wrap.appendChild(el);
     });
